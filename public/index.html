@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#1733D5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Carburant autour de moi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%231733D5' d='M0 0h32v32H0z'/><path fill='%23fff' d='M12 0h8v32h-8z'/></svg>">
+<link rel="preload" href="vendor/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="home">
+    <div class="stage">
+      <div class="layer" id="layerA"></div>
+      <div class="layer ink" id="layerB" aria-hidden="true"></div>
+      <div class="head">
+        <label for="q">Autour de</label>
+        <input id="q" type="text" placeholder="ville, adresse" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <span id="count" role="status"></span>
+      </div>
+      <div id="addresses"></div>
+    </div>
+    <footer>
+      <div>
+        <span class="pick"><select id="homeFuel" class="big" aria-label="Carburant"></select></span>
+        <p id="asOf"></p>
+      </div>
+      <button id="locate" class="cta">Me localiser</button>
+    </footer>
+    <p id="notice" role="alert" hidden></p>
+  </section>
+
+  <section id="results" hidden>
+    <header>
+      <div class="top"><button class="back" data-back>Changer de lieu</button><span id="total" role="status"></span></div>
+      <h1 id="place"></h1>
+      <div class="filters">
+        <span class="pick"><select id="fuel" aria-label="Carburant"></select></span>
+        <span class="pick"><select id="radius" aria-label="Rayon de recherche"></select></span>
+        <span class="pick"><select id="sort" aria-label="Ordre de la liste">
+          <option value="price">Moins cher</option>
+          <option value="distance">Plus proche</option>
+        </select></span>
+      </div>
+    </header>
+    <div id="map" aria-label="Carte des stations"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="detail" hidden>
+    <button class="back" data-back>Retour</button>
+    <h2 id="dTown"></h2>
+    <p id="dAddress"></p>
+    <div id="bars" role="group" aria-label="Prix par carburant"></div>
+    <div class="buy">
+      <div><p id="dPrice"></p><p id="dDate"></p></div>
+      <button id="go" class="cta" aria-haspopup="dialog">Y aller</button>
+    </div>
+    <p id="dCompare"></p>
+    <p id="dServices"></p>
+  </section>
+
+  <dialog id="nav" aria-labelledby="navTitle">
+    <div class="top"><p id="navTitle">Y aller avec</p><button class="back" id="navClose">Fermer</button></div>
+    <div id="navApps"></div>
+  </dialog>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
