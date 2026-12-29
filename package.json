@@ -1,0 +1,15 @@
+{
+  "name": "carburant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "node scripts/extract.mjs",
+    "dev": "node server.mjs",
+    "phone": "node server.mjs --phone",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "maplibre-gl": "^5.24.2"
+  }
+}
